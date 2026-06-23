@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>UMG Dashboard</title>
+            <script src="/static/chart.umd.js"></script>
+            <script src="/static/main.js"></script>
+        </head>
+        <body>
+            <h2>СТАТУС</h2>
+            <label>Мерна единица:
+                <select id="unitSelector">
+                    <option value="1">Wh</option>
+                    <option value="0.001" selected>kWh</option>
+                    <option value="0.000001">MWh</option>
+                </select>
+            </label>
+            
+            <ul>
+            	<h3>ТЕКУЩО:</h3>
+                <li>Производство: <span id="pps_power">...</span> </li>
+                <li>Потребление: <span id="self_consumption">...</span> </li>
+                <li>Износ към мрежата: <span id="exporting">...</span> </li>
+                <li>Внос от мрежата: <span id="importing">...</span> </li>
+                <h3>ОБЩО:</h3>
+                <li>Производство до момента: <span id="pps_total">...</span> </li>
+                <li>Потребление: <span id="total_consumption">...</span> </li>
+                <li>Износ: <span id="total_export">...</span> </li>
+                <li>Внос: <span id="total_import">...</span> </li>
+            </ul>
+            
+            
+            <h2>Графика за последните 24 часа</h2>
+
+            <label><input type="checkbox" id="show_pps" checked> Производство</label>
+            <label><input type="checkbox" id="show_consumption" checked> Потребление</label>
+            <label><input type="checkbox" id="show_export" checked> Износ</label>
+            <label><input type="checkbox" id="show_import" checked> Внос</label>
+
+            <canvas id="chart" width="600" height="300"></canvas>
+
+
+            <h2>Справка за период</h2>
+            <label>От: <input type="datetime-local" id="from"></label>
+            <label>До: <input type="datetime-local" id="to"></label>
+            <button onclick="fetchData()">Зареди</button>
+
+	    <div id="summary"></div>
+	    <p><br></p>
+            <div id="result"></div>
+        <footer style="text-align: center; margin-top: 40px; padding: 10px;">
+            <img src="/logo.png" alt="UMG Лого" style="height: 60px;">
+            <p style="font-size: 0.9em; color: #777;">UMG Monitoring © 2025</p>
+        </footer>
+        </body>
+        </html>

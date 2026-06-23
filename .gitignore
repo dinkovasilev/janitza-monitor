@@ -1,0 +1,16 @@
+# Build artifacts
+*.o
+build/
+
+# Runtime data
+data.db
+janitzalog
+
+# Backup directories and old files
+umg_cpp_monitor/bckp/
+umg_cpp_monitor/static/main-bckp.js
+umg_cpp_monitor/static/interface-old.html
+umg_cpp_monitor/static/main-old1.js
+
+# IDE
+.vscode/
